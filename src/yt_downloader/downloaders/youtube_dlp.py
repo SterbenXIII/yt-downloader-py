@@ -54,18 +54,25 @@ class AudioDownloader:
 
         print(f"🚀 Starting download of {len(to_process)} tracks to '{save_path}'...")
         
-        with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
-            futures = {
-                executor.submit(self._download_track, t, i, total, save_path): t
-                for i, t in enumerate(to_process, start=skip + 1)
-            }
+        if self.max_workers > 1:
+            with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
+                futures = {
+                    executor.submit(self._download_track, t, i, total, save_path): t
+                    for i, t in enumerate(to_process, start=skip + 1)
+                }
 
-            for f in tqdm(
-                as_completed(futures),
-                total=len(to_process),
-                desc="Downloading",
-                unit="track",
-            ):
-                res = f.result()
+                for f in tqdm(
+                    as_completed(futures),
+                    total=len(to_process),
+                    desc="Downloading",
+                    unit="track",
+                ):
+                    res = f.result()
+                    if res:
+                        tqdm.write(res)
+        else:
+            # Sequential execution
+            for i, t in enumerate(to_process, start=skip + 1):
+                res = self._download_track(t, i, total, save_path)
                 if res:
                     tqdm.write(res)

@@ -69,15 +69,20 @@ class YouTubeMusicDownloaderApp(App):
         self.run_worker(lambda: self.download_playlist_worker(url), exclusive=True, thread=True)
 
     def download_liked_worker(self):
+        # Redirect stdout/print to the log widget?
+        # For simplicity, we will just run the function.
+        # Ideally, we should capture the output or modify core functions to yield progress.
+        # But core functions print to stdout. Textual captures stdout by default? No.
+        # We might not see the tqdm progress bar here easily without more work.
         try:
-            download_liked_music()
+            download_liked_music(max_workers=1)
             self.query_one(Log).write_line("✅ Download Completed!")
         except Exception as e:
             self.query_one(Log).write_line(f"❌ Error: {e}")
 
     def download_playlist_worker(self, url: str):
         try:
-            download_playlist(url=url)
+            download_playlist(url=url, max_workers=1)
             self.query_one(Log).write_line("✅ Download Completed!")
         except Exception as e:
             self.query_one(Log).write_line(f"❌ Error: {e}")
