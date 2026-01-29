@@ -1,0 +1,7 @@
+.venv
+data
+DownloadedMusic
+.env
+browser.json
+__pycache__
+.DS_Store

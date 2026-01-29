@@ -1,0 +1,27 @@
+[project]
+name = "ytmusic_downloader"
+version = "0.1.0"
+description = ""
+authors = [
+    { name = "Vladyslav-Eduard Svystun", email = "svvladyslaved@gmail.com" },
+]
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = ["ytmusicapi (>=1.11.4,<2.0.0)", "tqdm (>=4.67.1,<5.0.0)", "typer[all] (>=0.21.1,<0.22.0)", "yt-dlp (>=2025.12.8,<2026.0.0)"]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "yt_downloader", from = "src" }]
+
+[project.scripts]
+yt-music-dl = "yt_downloader.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.14.14,<0.15.0)"
+]
