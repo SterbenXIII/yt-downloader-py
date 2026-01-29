@@ -1,6 +1,8 @@
 import re
 from pathlib import Path
+
 from tqdm import tqdm
+
 
 def sanitize_filename(name: str) -> str:
     """Sanitizes a string to be safe for use as a filename."""

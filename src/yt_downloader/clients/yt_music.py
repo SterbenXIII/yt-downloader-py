@@ -1,19 +1,21 @@
-from typing import List, Tuple, Optional
+
 from ytmusicapi import YTMusic
+
 from ..models import Track
 
+
 class YouTubeMusicClient:
-    def __init__(self, auth_path: Optional[str] = None):
+    def __init__(self, auth_path: str | None = None):
         """
         Initialize the YouTube Music client.
-        
+
         Args:
             auth_path: Path to the browser.json file for authentication.
                        If None, runs in unauthenticated mode.
         """
         self.client = YTMusic(auth_path) if auth_path else YTMusic()
 
-    def fetch_liked_tracks(self, limit: int = 10000) -> List[Track]:
+    def fetch_liked_tracks(self, limit: int = 10000) -> list[Track]:
         """Fetches liked songs from the user's library."""
         try:
             data = self.client.get_liked_songs(limit=limit)
@@ -27,13 +29,13 @@ class YouTubeMusicClient:
             print(f"Error fetching liked songs: {e}")
             return []
 
-    def fetch_playlist_tracks(self, playlist_source: str) -> Tuple[List[Track], str]:
+    def fetch_playlist_tracks(self, playlist_source: str) -> tuple[list[Track], str]:
         """
         Fetches tracks from a specific playlist.
-        
+
         Args:
             playlist_source: The URL or ID of the playlist.
-            
+
         Returns:
             A tuple containing a list of Tracks and the playlist title.
         """
