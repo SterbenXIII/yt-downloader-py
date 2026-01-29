@@ -1,4 +1,4 @@
-from click import Path
+import os
 
 from .clients.yt_music import YouTubeMusicClient
 from .downloaders.youtube_dlp import AudioDownloader
@@ -45,7 +45,7 @@ def download_playlist(
 
     print(f"🎵 Playlist '{title}' found: {len(tracks)} tracks.")
 
-    output_path = Path.join(base_output_dir, title)
+    output_path = os.path.join(base_output_dir, title)
     downloader = AudioDownloader(max_workers=max_workers)
     downloader.download_list(tracks, output_path, skip)
 
