@@ -1,10 +1,7 @@
-from typing import Optional
-
 from click import Path
 
 from .clients.yt_music import YouTubeMusicClient
 from .downloaders.youtube_dlp import AudioDownloader
-from .models import Track
 from .utils.filesystem import cleanup_residues
 
 
@@ -32,7 +29,7 @@ def download_liked_music(
 
 def download_playlist(
     url: str,
-    auth_file: Optional[str] = None,
+    auth_file: str | None = None,
     skip: int = 0,
     max_workers: int = 5,
     base_output_dir: str = "DownloadedMusic",
