@@ -13,6 +13,7 @@ def _notify(msg: str, use_tqdm: bool, progress_callback):
     elif progress_callback:
         progress_callback(msg)
 
+
 def _get_cookies(auth_file: str, use_tqdm: bool, progress_callback) -> str | None:
     """Helper to extract cookies and notify."""
     if auth_file and Path(auth_file).exists():
@@ -21,6 +22,7 @@ def _get_cookies(auth_file: str, use_tqdm: bool, progress_callback) -> str | Non
             _notify("🍪 Authentication cookies found.", use_tqdm, progress_callback)
             return cookie_header
     return None
+
 
 def download_liked_music(
     auth_file: str = "browser.json",
